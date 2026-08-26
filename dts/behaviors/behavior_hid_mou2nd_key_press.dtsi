@@ -1,0 +1,8 @@
+/ {
+    behaviors {
+        /omit-if-no-ref/ hid_mou2nd_kp: hid_mou2nd_key_press {
+            compatible = "zmk,behavior-hid-mou2nd-key-press";
+            #binding-cells = <1>;
+        };
+    };
+};

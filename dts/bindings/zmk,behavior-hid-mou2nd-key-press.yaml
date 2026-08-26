@@ -1,0 +1,5 @@
+description: HID Mouse key press behavior
+
+compatible: "zmk,behavior-hid-mou2nd-key-press"
+
+include: one_param.yaml
