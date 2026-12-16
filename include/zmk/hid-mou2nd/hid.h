@@ -28,7 +28,7 @@
     (ZMK_HID_MOU2ND_PAD_BITS(count) ? ZMK_HID_MOU2ND_PAD_BITS(count) : 8)
 
 #include <zmk/hid-mou2nd/mouse.h>
-#include <zmk/hid-mou2nd/hid_mou2nd.h>
+#include <zmk/hid-mou2nd/hid_mou.h>
 #endif // IS_ENABLED(CONFIG_ZMK_HID_MOU2ND)
 
 #include <dt-bindings/zmk/hid_usage.h>

@@ -20,13 +20,13 @@
 #include <zmk/hid.h>
 #include <zmk/keymap.h>
 #include <zmk/event_manager.h>
-#include <zmk/hid-mou2nd/resolution_multipliers.h>
+#include <zmk/hid-mou2nd/resolution_multipliers_mou.h>
 
 #include <zephyr/logging/log.h>
 LOG_MODULE_DECLARE(hid_mou2nd, CONFIG_ZMK_HID_MOU2ND_LOG_LEVEL);
 
 #include <zmk/hid-mou2nd/hid.h>
-#include <zmk/hid-mou2nd/hid_mou2nd.h>
+#include <zmk/hid-mou2nd/hid_mou.h>
 #include <zmk/hid-mou2nd/usb_hid.h>
 
 #if IS_ENABLED(CONFIG_ZMK_HID_MOU2ND)

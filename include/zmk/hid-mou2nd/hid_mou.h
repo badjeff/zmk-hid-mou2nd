@@ -28,7 +28,7 @@ struct zmk_hid_mouse_resolution_feature_report_body {
 
 #include <zmk/hid-mou2nd/mouse.h>
 #include <zmk/hid-mou2nd/hid.h>
-#include <zmk/hid-mou2nd/resolution_multipliers.h>
+#include <zmk/hid-mou2nd/resolution_multipliers_mou.h>
 
 struct zmk_hid_mou2nd_report_body {
     zmk_mouse_button_flags_t buttons;

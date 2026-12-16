@@ -15,7 +15,7 @@ LOG_MODULE_DECLARE(hid_mou2nd, CONFIG_ZMK_HID_MOU2ND_LOG_LEVEL);
 #include <zmk/hid-mou2nd/endpoints.h>
 #include <zmk/hid-mou2nd/hid.h>
 #include <zmk/hid-mou2nd/usb_hid.h>
-#include <zmk/hid-mou2nd/hog.h>
+#include <zmk/hid-mou2nd/hog_mou.h>
 
 #if IS_ENABLED(CONFIG_ZMK_HID_MOU2ND)
 

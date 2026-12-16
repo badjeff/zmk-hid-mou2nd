@@ -24,9 +24,9 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 #if IS_ENABLED(CONFIG_ZMK_HID_MOU2ND)
 #include <zmk/hid-mou2nd/endpoints.h>
 #include <zmk/hid-mou2nd/hid.h>
-#include <zmk/hid-mou2nd/hid_mou2nd.h>
+#include <zmk/hid-mou2nd/hid_mou.h>
 #endif
-#include <zmk/hid-mou2nd/resolution_multipliers.h>
+#include <zmk/hid-mou2nd/resolution_multipliers_mou.h>
 
 // #if DT_HAS_COMPAT_STATUS_OKAY(DT_DRV_COMPAT)
 
@@ -85,6 +85,7 @@ static void handle_rel_code(const struct fwd_to_hid_mou2nd_config *config,
         break;
     }
 }
+
 
 static void handle_abs_code(const struct fwd_to_hid_mou2nd_config *config,
                             struct fwd_to_hid_mou2nd_data *data, struct input_event *event) {
@@ -178,25 +179,29 @@ static int fwd_to_hid_mou2nd_handle_event(const struct device *dev, struct input
     ARG_UNUSED(param2);
     ARG_UNUSED(state);
 
-    if (event->code == INPUT_REL_Z || event->code == INPUT_ABS_Z) {
-        return ZMK_INPUT_PROC_CONTINUE;
-    }
 
 #if IS_ENABLED(CONFIG_ZMK_HID_MOU2ND)
     apply_resolution_scaling(data, event);
 #endif
 
-    switch (event->type) {
-    case INPUT_EV_REL:
-        handle_rel_code(config, data, event);
-        break;
-    case INPUT_EV_ABS:
-        handle_abs_code(config, data, event);
-        break;
-    case INPUT_EV_KEY:
-        handle_key_code(config, data, event);
-        break;
+    if (event->code == INPUT_REL_Z || event->code == INPUT_ABS_Z) {
+        return ZMK_INPUT_PROC_CONTINUE;
     }
+#if IS_ENABLED(CONFIG_ZMK_HID_MOU2ND)
+    if (data->hid != NULL) {
+        switch (event->type) {
+        case INPUT_EV_REL:
+            handle_rel_code(config, data, event);
+            break;
+        case INPUT_EV_ABS:
+            handle_abs_code(config, data, event);
+            break;
+        case INPUT_EV_KEY:
+            handle_key_code(config, data, event);
+            break;
+        }
+    }
+#endif
 
     if (event->sync) {
 
